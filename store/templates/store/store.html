@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>SK Store | Premium Shopping</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* 💎 BRAND LOGO STYLES */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        /* The Gold Box Icon */
+        .brand-icon {
+            background: linear-gradient(135deg, #FFD700, #B8860B); /* Gold Gradient */
+            color: #000;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px; /* Soft Square */
+            font-family: 'Playfair Display', serif; /* Luxury Font */
+            font-weight: bold;
+            font-style: italic;
+            font-size: 24px;
+            margin-right: 12px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6); /* Gold Glow */
+            border: 2px solid white;
+        }
+
+        /* The Text "SK STORE" */
+        .brand-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 20px;
+            color: white;
+            letter-spacing: 2px; /* Spacing makes it look premium */
+            line-height: 1;
+        }
+        
+        .brand-subtext {
+            font-size: 10px;
+            color: #ccc;
+            letter-spacing: 3px;
+            font-weight: 400;
+            display: block;
+        }
+        /* =========================================
+       🌙 MIDNIGHT LUXURY DARK MODE (Direct Embed)
+       ========================================= */
+
+    /* 1. Deep Matte Black Background */
+    [data-bs-theme="dark"] body {
+        background-color: #050505 !important;
+        color: #f1f1f1 !important;
+    }
+
+    /* 2. Sleek Dark Cards with Subtle Borders */
+    [data-bs-theme="dark"] .card {
+        background-color: #121212 !important;
+        border: 1px solid #333 !important;
+        color: #e0e0e0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    /* 3. Gold Glow Hover Effect */
+    [data-bs-theme="dark"] .card:hover {
+        transform: translateY(-5px);
+        border-color: #ffd700 !important;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.2) !important; /* Gold Glow */
+    }
+
+    /* 4. Text Contrast */
+    [data-bs-theme="dark"] .card-title {
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+    [data-bs-theme="dark"] .text-muted {
+        color: #a0a0a0 !important;
+    }
+
+    /* 5. Feature Boxes (Truck, Shield) */
+    [data-bs-theme="dark"] .feature-box {
+        background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+        border: 1px solid #333;
+        color: white;
+    }
+
+    /* 6. Gold Price Tags in Dark Mode */
+    [data-bs-theme="dark"] .price-tag {
+        color: #ffaa00 !important;
+        text-shadow: 0 0 10px rgba(255, 170, 0, 0.4);
+    }
+
+    /* 7. Navbar Pure Black */
+    [data-bs-theme="dark"] .navbar {
+        background-color: #000000 !important;
+        border-bottom: 1px solid #222;
+    }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-3 shadow">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+        <div class="brand-icon">SK</div>
+        <div>
+            <span class="brand-text">SK STORE</span>
+            <span class="brand-subtext">COLLECTION</span>
+        </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        
+        <li class="nav-item me-3">
+            <button class="btn btn-outline-secondary rounded-circle" id="darkModeBtn">
+                <i class="bi bi-moon-stars-fill"></i>
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <a href="{% url 'cart' %}" class="btn btn-outline-warning position-relative me-3">
+                <i class="bi bi-cart3"></i> Cart
+            </a>
+        </li>
+
+        {% if user.is_authenticated %}
+            <li class="nav-item text-white me-3">Hi, {{ user.first_name }}</li>
+            <li class="nav-item">
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm rounded-pill">Logout</a>
+            </li>
+        {% else %}
+            <li class="nav-item">
+                <a href="{% url 'login' %}" class="btn btn-light btn-sm me-2 rounded-pill">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'signup' %}" class="btn btn-warning btn-sm rounded-pill">Sign Up</a>
+            </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop" class="d-block w-100" alt="Sale">
+      <div class="carousel-caption d-none d-md-block">
+        <h2 class="animate-up">Welcome to SK Store</h2>
+        <p class="fs-4">Best Quality Products at Unbeatable Prices</p>
+        <a href="#products" class="btn btn-warning btn-lg rounded-pill shadow">Shop Now</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" class="d-block w-100" alt="Fashion">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>New Arrivals</h2>
+        <p class="fs-4">Upgrade your style today.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=2089&auto=format&fit=crop" class="d-block w-100" alt="Tech">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Latest Gadgets</h2>
+        <p class="fs-4">Technology in your hands.</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<div class="container mt-5">
+    <div class="row g-4">
+        <div class="col-md-3 col-6">
+            <div class="feature-box">
+                <i class="bi bi-truck feature-icon"></i>
+                <h6>Fast Delivery</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="feature-box">
+                <i class="bi bi-shield-check feature-icon"></i>
+                <h6>Secure Payment</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="feature-box">
+                <i class="bi bi-arrow-counterclockwise feature-icon"></i>
+                <h6>Easy Returns</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="feature-box">
+                <i class="bi bi-headset feature-icon"></i>
+                <h6>24/7 Support</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5" id="products">
+    <h3 class="text-center mb-5 fw-bold"><span class="text-warning">Trending</span> Products</h3>
+
+    <div class="row">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top">
+                {% else %}
+                    <img src="https://via.placeholder.com/250x250?text=No+Image" class="card-img-top">
+                {% endif %}
+                
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                    <p class="text-muted small">{{ product.description|truncatewords:8 }}</p>
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="price-tag">Rs {{ product.unit_price|floatformat:0 }}</span>
+                            <span class="badge bg-light text-dark border">New</span>
+                        </div>
+
+                        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-add w-100 shadow-sm">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4 class="text-muted">No products available.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center">
+        <div class="mb-3">
+            <i class="bi bi-facebook mx-2"></i>
+            <i class="bi bi-instagram mx-2"></i>
+            <i class="bi bi-twitter mx-2"></i>
+        </div>
+        <p class="m-0 text-white-50">© 2025 SK Store. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const html = document.documentElement;
+    const btn = document.getElementById('darkModeBtn');
+    const icon = btn.querySelector('i');
+
+    // 1. Check if user already chose a theme in the past
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme) {
+        html.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+    }
+
+    // 2. Toggle Theme on Click
+    btn.addEventListener('click', () => {
+        const theme = html.getAttribute('data-bs-theme');
+        const newTheme = theme === 'light' ? 'dark' : 'light';
+        
+        html.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('theme', newTheme); // Save preference
+        updateIcon(newTheme);
+    });
+
+    // 3. Helper to change the icon (Moon <-> Sun)
+    function updateIcon(theme) {
+        if (theme === 'dark') {
+            icon.classList.remove('bi-moon-stars-fill');
+            icon.classList.add('bi-sun-fill');
+            btn.classList.replace('btn-outline-secondary', 'btn-outline-light');
+        } else {
+            icon.classList.remove('bi-sun-fill');
+            icon.classList.add('bi-moon-stars-fill');
+            btn.classList.replace('btn-outline-light', 'btn-outline-secondary');
+        }
+    }
+</script>
+
+</body>
+</html>

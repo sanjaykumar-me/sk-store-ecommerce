@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">SK Store Checkout</a>
+    <a href="{% url 'cart' %}" class="btn btn-outline-light btn-sm">Back to Cart</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h4 class="mb-3">Shipping Details</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Address</label>
+                        <input type="text" name="address" class="form-control" placeholder="123 Main St" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>City</label>
+                            <input type="text" name="city" class="form-control" placeholder="Karachi" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>State</label>
+                            <input type="text" name="state" class="form-control" placeholder="Sindh" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label>Zip Code</label>
+                        <input type="text" name="zipcode" class="form-control" placeholder="75000" required>
+                    </div>
+
+                    <hr>
+                    <button type="submit" class="btn btn-success w-100 btn-lg">Place Order (Pay on Delivery)</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow p-4 bg-white">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-primary">Your Cart</span>
+                    <span class="badge bg-primary rounded-pill">{{ total_items }}</span>
+                </h4>
+                <ul class="list-group mb-3">
+                    {% for item in items %}
+                    <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                            <h6 class="my-0">{{ item.product.name }}</h6>
+                            <small class="text-muted">Qty: {{ item.quantity }}</small>
+                        </div>
+                        <span class="text-muted">Rs {{ item.product.price|floatformat:0 }}</span>
+                    </li>
+                    {% endfor %}
+                    
+                    <li class="list-group-item d-flex justify-content-between bg-light">
+                        <span>Total (PKR)</span>
+                        <strong>Rs {{ total|floatformat:0 }}</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

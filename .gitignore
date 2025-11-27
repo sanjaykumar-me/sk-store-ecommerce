@@ -1,0 +1,10 @@
+# Ignore the virtual environment
+venv/
+.virtualenvs/
+
+# Ignore compiled python files
+*.pyc
+__pycache__/
+
+# Ignore the media folder (Optional, but recommended for large images)
+media/
